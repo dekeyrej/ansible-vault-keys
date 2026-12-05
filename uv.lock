@@ -117,13 +117,12 @@ wheels = [
 
 [[package]]
 name = "ansible-vault-keys"
-version = "0.2.3"
+version = "0.2.4"
 source = { editable = "." }
 dependencies = [
     { name = "ansible", version = "12.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "ansible", version = "14.7.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
     { name = "ansible", version = "15.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
-    { name = "pytest" },
     { name = "ruamel-yaml" },
 ]
 
@@ -145,7 +144,6 @@ requires-dist = [
     { name = "build", marker = "extra == 'dev'" },
     { name = "bumpver", marker = "extra == 'dev'" },
     { name = "coverage", marker = "extra == 'dev'" },
-    { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest", marker = "extra == 'dev'" },
     { name = "pytest-cov", marker = "extra == 'dev'" },
     { name = "ruamel-yaml", specifier = ">=0.18" },

@@ -10,7 +10,6 @@ license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "ansible>=2.18",
-    "pytest>=9.2.0",
     "ruamel.yaml>=0.18",
 ]
 keywords = ["ansible", "vault", "yaml", "encryption", "cli"]
