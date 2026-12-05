@@ -1,15 +1,12 @@
 import pytest
-from ansible_vault_keys.dotpath_utils import (
-    expand_dot_path_wildcards,
-    encrypt_dot_path_recursively,
-    decrypt_all_tagged_scalars,
-)
-from ansible_vault_keys.vault_utils import initialize_vault
 from ruamel.yaml.comments import TaggedScalar
+
+from ansible_vault_keys import AnsibleVaultKeys
+
 
 @pytest.fixture
 def vault():
-    return initialize_vault("tests/vault_password.txt")
+    return AnsibleVaultKeys("tests/vault_password.txt")
 
 @pytest.fixture
 def sample_data():
@@ -28,28 +25,28 @@ def sample_data():
         ]
     }
 
-def test_expand_dot_path_wildcards(sample_data):
-    paths = expand_dot_path_wildcards(sample_data, "simplelist.*")
+def test_expand_dot_path_wildcards(vault, sample_data):
+    paths = vault._expand_dot_path_wildcards(sample_data, "simplelist.*")
     assert paths == ["simplelist.0", "simplelist.1"]
-    paths = expand_dot_path_wildcards(sample_data, "servers.*.password")
+    paths = vault._expand_dot_path_wildcards(sample_data, "servers.*.password")
     assert paths == ["servers.0.password", "servers.1.password"]
-    paths = expand_dot_path_wildcards(sample_data, "api.*")
+    paths = vault._expand_dot_path_wildcards(sample_data, "api.*")
     assert paths == ["api.key"]
-    paths = expand_dot_path_wildcards(sample_data, "servers.1.password")
+    paths = vault._expand_dot_path_wildcards(sample_data, "servers.1.password")
     assert paths == ["servers.1.password"]
 
 def test_encrypt_dot_path_recursively(vault, sample_data):
-    success = encrypt_dot_path_recursively(sample_data, "api.key", vault)
+    success = vault._encrypt_dot_path_recursively(sample_data, "api.key")
     assert success
     assert isinstance(sample_data["api"]["key"], TaggedScalar)
-    success = encrypt_dot_path_recursively(sample_data, "simplelist.0", vault)
+    success = vault._encrypt_dot_path_recursively(sample_data, "simplelist.0")
     assert success
     assert isinstance(sample_data["simplelist"][0], TaggedScalar)
-    success = encrypt_dot_path_recursively(sample_data, "servers.1.username", vault)
+    success = vault._encrypt_dot_path_recursively(sample_data, "servers.1.username")
     assert not success
-    success = encrypt_dot_path_recursively(sample_data, "simplelist.username", vault)
+    success = vault._encrypt_dot_path_recursively(sample_data, "simplelist.username")
     assert not success
-    success = encrypt_dot_path_recursively(sample_data, "somekey.1", vault)
+    success = vault._encrypt_dot_path_recursively(sample_data, "somekey.1")
     assert not success
 
 # def test_decrypt_dot_path_recursively(vault, sample_data):
@@ -79,10 +76,10 @@ def test_encrypt_dot_path_recursively(vault, sample_data):
 #     assert not success
 
 def test_decrypt_all_tagged_scalars(vault, sample_data):
-    encrypt_dot_path_recursively(sample_data, "api.key", vault)
-    encrypt_dot_path_recursively(sample_data, "servers.0.password", vault)
-    encrypt_dot_path_recursively(sample_data, "simplelist.0", vault)
-    paths = decrypt_all_tagged_scalars(sample_data, vault)
+    vault._encrypt_dot_path_recursively(sample_data, "api.key")
+    vault._encrypt_dot_path_recursively(sample_data, "servers.0.password")
+    vault._encrypt_dot_path_recursively(sample_data, "simplelist.0")
+    paths = vault._decrypt_all_tagged_scalars(sample_data)
     assert set(paths) == {"api.key", "servers.0.password", "simplelist.0"}
     assert sample_data["api"]["key"] == "hunter2"
     assert sample_data["servers"][0]["password"] == "one"

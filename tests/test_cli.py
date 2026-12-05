@@ -1,7 +1,9 @@
 import sys
-import argparse
+
 import pytest
-from ansible_vault_keys.cli import read_commandline_args
+
+from ansible_vault_keys.cli import _read_commandline_args
+
 
 def test_encrypt_command_parsing(monkeypatch):
     test_args = [
@@ -12,7 +14,7 @@ def test_encrypt_command_parsing(monkeypatch):
         "--dry-run"
     ]
     monkeypatch.setattr(sys, "argv", ["prog"] + test_args)
-    args = read_commandline_args()
+    args = _read_commandline_args()
 
     assert args.command == "encrypt"
     assert args.input == "sample.yaml"
@@ -27,7 +29,7 @@ def test_decrypt_command_ignores_keys(monkeypatch):
         "--keys", "should_be_ignored"
     ]
     monkeypatch.setattr(sys, "argv", ["prog"] + test_args)
-    args = read_commandline_args()
+    args = _read_commandline_args()
 
     assert args.command == "decrypt"
     assert args.input == "sample.yaml"
@@ -37,10 +39,10 @@ def test_missing_required_args(monkeypatch):
     test_args = ["encrypt"]
     monkeypatch.setattr(sys, "argv", ["prog"] + test_args)
     with pytest.raises(SystemExit):
-        read_commandline_args()
+        _read_commandline_args()
 
 def test_default_output(monkeypatch):
     test_args = ["encrypt", "sample.yaml"]
     monkeypatch.setattr(sys, "argv", ["prog"] + test_args)
-    args = read_commandline_args()
+    args = _read_commandline_args()
     assert args.output is None  # will default to input file later

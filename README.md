@@ -3,7 +3,7 @@
 ![Coverage](https://img.shields.io/badge/Coverage-100%25-brightgreen?style=flat-square)
 ![Tests](https://img.shields.io/badge/Tests-Passing-green?style=flat-square)
 ![License](https://img.shields.io/github/license/dekeyrej/ansible-vault-keys?style=flat-square)
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue?style=flat-square)
 ![Repo Size](https://img.shields.io/github/repo-size/dekeyrej/ansible-vault-keys?style=flat-square)
 ![Last Commit](https://img.shields.io/github/last-commit/dekeyrej/ansible-vault-keys?style=flat-square)
 [![PyPI](https://img.shields.io/pypi/v/ansible-vault-keys?style=flat-square)](https://pypi.org/project/ansible-vault-keys/)
@@ -93,7 +93,7 @@ encrypted_keys: [password, apikey]
 | Flag | Description |
 |------|-------------|
 | `--dry-run` | Show changes without writing to file |
-| `--vault-password-file` | Path to vault password file (default: `vault.password`) |
+| `--vault-password-file` | Path to vault password file |
 | `--keys` | Merge with `encrypted_keys` list from YAML |
 
 ### **Clarify the `--keys` Behavior**

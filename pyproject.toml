@@ -1,15 +1,16 @@
 [project]
 name = "ansible-vault-keys"
-version = "0.2.3"
+version = "0.2.4"
 description = "Selective encryption of YAML keys using Ansible Vault, with full round-trip support"
 authors = [
     { name = "Joe DeKeyrel", email = "joedekeyrel@email.com" }
 ]
 readme = "README.md"
 license-files = ["LICENSE"]
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 dependencies = [
     "ansible>=2.18",
+    "pytest>=9.2.0",
     "ruamel.yaml>=0.18",
 ]
 keywords = ["ansible", "vault", "yaml", "encryption", "cli"]
@@ -28,7 +29,10 @@ classifiers = [
 ]
 
 [project.scripts]
-ansible-vault-keys = "ansible_vault_keys.main:main"
+ansible-vault-keys = "ansible_vault_keys.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
@@ -36,6 +40,7 @@ build-backend = "setuptools.build_meta"
 
 [project.optional-dependencies]
 dev = [
+    "ansible_vault_keys",
     "pytest", 
     "pytest-cov", 
     "coverage", 
@@ -46,9 +51,9 @@ dev = [
 ]
 
 [bumpver]
-current_version = "0.2.3"
+current_version = "0.2.4"
 version_pattern = "MAJOR.MINOR.PATCH"
 
 [bumpver.file_patterns]
 "pyproject.toml" = [ 'version = "{version}"' ]
-"ansible_vault_keys/__init__.py" = [ '^__version__ = "{version}"$' ]
+"src/ansible_vault_keys/__init__.py" = [ '^__version__ = "{version}"$' ]

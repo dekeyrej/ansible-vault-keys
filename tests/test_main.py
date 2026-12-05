@@ -1,10 +1,9 @@
-import os
 import sys
-import tempfile
-import pytest
-from ansible_vault_keys import main as vault_main
 
+import pytest
 from ruamel.yaml import YAML
+
+from ansible_vault_keys import main as vault_main
 
 yaml = YAML()
 yaml.preserve_quotes = True
@@ -71,7 +70,7 @@ def test_encrypt_and_decrypt_flow(monkeypatch, sample_yaml, vault_file):
         "--vault-password-file", vault_file,
         "--keys", "password", "api.key",  "items.*.value", "bobs.*", "api.user"
     ])
-    vault_main.main()
+    vault_main()
 
     # Load and check encryption
     with open(sample_yaml) as f:
@@ -88,7 +87,7 @@ def test_encrypt_and_decrypt_flow(monkeypatch, sample_yaml, vault_file):
         "--keys", "password", "api.key",
         "--vault-password-file", vault_file
     ])
-    vault_main.main()
+    vault_main()
 
     # Load and check decryption
     with open(sample_yaml) as f:
@@ -105,7 +104,7 @@ def test_encrypt_and_view_flow(monkeypatch, sample_yaml, vault_file, capsys):
         "--vault-password-file", vault_file,
         "--keys", "password", "api.key"
     ])
-    vault_main.main()
+    vault_main()
 
     # Load and check encryption
     with open(sample_yaml) as f:
@@ -121,7 +120,7 @@ def test_encrypt_and_view_flow(monkeypatch, sample_yaml, vault_file, capsys):
         sample_yaml,
         "--vault-password-file", vault_file
     ])
-    vault_main.main()
+    vault_main()
     # Capture output
     captured = capsys.readouterr()
     assert "username: admin" in captured.out
@@ -138,7 +137,7 @@ def test_decrypt_flow(monkeypatch, bad_sample_yaml, vault_file):
         "--keys", "password", "api.key",
         "--vault-password-file", vault_file
     ])
-    vault_main.main()
+    vault_main()
 
     # Load and check decryption
     with open(bad_sample_yaml) as f:
@@ -156,7 +155,7 @@ def test_encrypt_dry_run(monkeypatch, sample_yaml, vault_file, capsys):
         "--keys", "password", "api.key",
         "--dry-run"
     ])
-    vault_main.main()
+    vault_main()
     # Capture output
     captured = capsys.readouterr()
     assert "username: admin" in captured.out

@@ -2,14 +2,19 @@ import os
 import tempfile
 
 import pytest
-from ansible_vault_keys.yaml_io import read_input_file, write_output_file
 from ruamel.yaml import YAML
+
+from ansible_vault_keys import AnsibleVaultKeys
 
 yaml = YAML()
 yaml.preserve_quotes = True
 yaml.default_flow_style = False
 
-def test_read_input_file_parses_yaml():
+@pytest.fixture
+def vault():
+    return AnsibleVaultKeys("tests/vault_password.txt")
+
+def test_read_input_file_parses_yaml(vault):
     sample = """
     # This is a comment
     username: admin
@@ -20,12 +25,12 @@ def test_read_input_file_parses_yaml():
         f.flush()
         path = f.name
 
-    data = read_input_file(path)
+    data = vault._read_input_file(path)
     assert data["username"] == "admin"
     assert data["password"] == "secret"
     os.remove(path)
 
-def test_read_input_file_parses_bad_yaml():
+def test_read_input_file_parses_bad_yaml(vault):
     sample = """
     # This is a comment
     username:admin
@@ -37,17 +42,17 @@ def test_read_input_file_parses_bad_yaml():
         path = f.name
 
     with pytest.raises(SystemExit):
-        data = read_input_file(path)
+        vault._read_input_file(path)
 
     os.remove(path)
 
-def test_read_input_file_parses_non_existent_yaml():
+def test_read_input_file_parses_non_existent_yaml(vault):
 
     with pytest.raises(SystemExit):
-        data = read_input_file('non_existent_file.yaml')
+        vault._read_input_file('non_existent_file.yaml')
 
 
-def test_write_output_file_preserves_formatting():
+def test_write_output_file_preserves_formatting(vault):
     data = {
         "username": "admin",
         "password": "secret"
@@ -55,7 +60,7 @@ def test_write_output_file_preserves_formatting():
     with tempfile.NamedTemporaryFile(mode="w+", delete=False) as f:
         path = f.name
 
-    write_output_file(path, data)
+    vault._write_output_file(path, data)
 
     with open(path, "r") as f:
         output = f.read()
@@ -64,7 +69,7 @@ def test_write_output_file_preserves_formatting():
     assert "password: secret" in output
     os.remove(path)
 
-def test_round_trip_preserves_data():
+def test_round_trip_preserves_data(vault):
     original = {
         "username": "admin",
         "password": "secret"
@@ -72,7 +77,7 @@ def test_round_trip_preserves_data():
     with tempfile.NamedTemporaryFile(mode="w+", delete=False) as f:
         path = f.name
 
-    write_output_file(path, original)
-    loaded = read_input_file(path)
+    vault._write_output_file(path, original)
+    loaded = vault._read_input_file(path)
     assert loaded == original
     os.remove(path)
