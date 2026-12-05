@@ -117,7 +117,7 @@ wheels = [
 
 [[package]]
 name = "ansible-vault-keys"
-version = "0.2.4"
+version = "0.2.5"
 source = { editable = "." }
 dependencies = [
     { name = "ansible", version = "12.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
