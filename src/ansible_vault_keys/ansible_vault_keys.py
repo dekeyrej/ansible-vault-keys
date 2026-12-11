@@ -68,6 +68,7 @@ class AnsibleVaultKeys:
 
     def load_yaml(self, input_file):
         vars = self._read_input_file(input_file)
+        self._decrypt_all_tagged_scalars(vars)
         return vars
     
     def _find_ansible_config(self):

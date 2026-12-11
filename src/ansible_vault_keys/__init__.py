@@ -1,5 +1,5 @@
 from ansible_vault_keys.ansible_vault_keys import AnsibleVaultKeys
 from ansible_vault_keys.cli import main
 
-__version__ = "0.2.6"
+__version__ = "0.2.7"
 __all__ = ["AnsibleVaultKeys", "main"]

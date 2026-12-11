@@ -1,3 +1,4 @@
+rm -rf dist/*
 bumpver update --patch
 uv sync --extra dev
 python -m build
