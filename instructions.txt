@@ -1,5 +1,5 @@
 bumpver update --patch
-uv sync
+uv sync --extra dev
 python -m build
 twine upload dist/*
 

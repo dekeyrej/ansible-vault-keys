@@ -65,6 +65,10 @@ class AnsibleVaultKeys:
             self._display_output(vars)
         else:
             self._write_output_file(output_file, vars)
+
+    def load_yaml(self, input_file):
+        vars = self._read_input_file(input_file)
+        return vars
     
     def _find_ansible_config(self):
         # look for ansible.cfg in ./ansible.cfg, ~/.ansible.cfg, /etc/ansible/ansible.cfg
